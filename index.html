@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080e1c" />
+  <title>Rivals: Frontline — 6v6 Hero Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <div id="world"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">R</span><span>RIVALS <i>///</i> FRONTLINE</span></div>
+      <div class="match-label"><span class="live-dot"></span> QUICK MATCH <b>•</b> TOKYO 2099</div>
+      <button id="sound-toggle" class="icon-button" aria-label="Toggle sound">♫</button>
+    </header>
+    <section class="hud" id="hud" hidden>
+      <div class="scoreboard">
+        <div class="team-score blue-score"><span>ALLIANCE</span><strong id="blue-score">00</strong></div>
+        <div class="objective"><div class="objective-title">CONVERGENCE</div><div class="progress-track"><div id="objective-progress"></div></div><div id="objective-state">CONTESTED · SECURE THE POINT</div></div>
+        <div class="team-score red-score"><strong id="red-score">00</strong><span>RIVALS</span></div>
+      </div>
+      <div class="round-timer" id="timer">04:00</div>
+      <div class="kill-feed" id="kill-feed"></div>
+      <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+      <div class="hero-status">
+        <div class="portrait" id="portrait"><span>★</span></div>
+        <div class="health-block"><div class="hero-name" id="hero-name">STAR-LORD <small>DUELIST</small></div><div class="health-track"><div id="health-fill"></div></div><div class="health-numbers"><b id="health-text">250</b><span> / <span id="max-health">250</span> HP</span><em id="armor-text">+ 50</em></div></div>
+        <div class="team-count"><b id="alive-count">6</b><span>V 6</span></div>
+      </div>
+      <div id="ability-bar" class="ability-bar"></div>
+      <div class="objective-marker"><span>◆</span><b>A</b><small id="distance">42m</small></div>
+      <div id="toast" class="toast"></div>
+    </section>
+    <div id="mobile-controls" class="mobile-controls" hidden>
+      <div id="joystick" class="joystick"><div class="joy-ring"></div><div id="joy-knob" class="joy-knob"></div></div>
+      <div class="mobile-aim-hint">DRAG TO AIM</div>
+      <button id="fire-button" class="fire-button">FIRE</button>
+      <div id="touch-abilities" class="touch-abilities"></div>
+    </div>
+    <div id="desktop-help" class="desktop-help" hidden><kbd>W A S D</kbd> MOVE <span>•</span> <kbd>MOUSE</kbd> AIM <span>•</span> <kbd>CLICK</kbd> FIRE <span>•</span> <kbd>1–5</kbd> ABILITIES <span>•</span> <kbd>Q</kbd> ULTIMATE <span>•</span> <kbd>ESC</kbd> PAUSE</div>
+    <section id="start-screen" class="screen">
+      <div class="intro-copy"><div class="eyebrow"><span></span> HERO SHOOTER · 6V6</div><h1>ASSEMBLE.<br/><i>TAKE THE</i><br/>FRONTLINE.</h1><p>Choose your hero. Rally your squad. Own the convergence point.</p><div class="feature-pills"><span>⚡ 12 HEROES</span><span>◈ 6 UNIQUE POWERS</span><span>⌖ MOBILE READY</span></div></div>
+      <div class="hero-select-wrap"><div class="select-heading"><div><small>SELECT YOUR HERO</small><h2 id="select-hero-name">STAR-LORD</h2></div><div class="role-chip" id="role-chip">DUELIST</div></div><p id="hero-description" class="hero-description"></p><div id="roster" class="roster"></div><div id="kit-preview" class="kit-preview"></div><button id="play-button" class="play-button"><span>DEPLOY TO BATTLE</span><b>→</b></button><div class="select-foot">TEAM-UP BONUS ACTIVE <span>✦</span> COSMIC DUO</div></div>
+      <div class="screen-bottom"><span>MARVEL RIVALS FAN-INSPIRED ARENA</span><span>LANDSCAPE RECOMMENDED <b>↗</b></span></div>
+    </section>
+    <section id="pause-screen" class="screen overlay-screen" hidden><div class="pause-card"><div class="eyebrow">MISSION PAUSED</div><h2>REGROUP,<br/><i>HERO.</i></h2><p>The battlefield is waiting.</p><button id="resume-button" class="play-button"><span>BACK TO BATTLE</span><b>→</b></button><button id="quit-button" class="text-button">RETURN TO HERO SELECT</button></div></section>
+    <section id="end-screen" class="screen overlay-screen" hidden><div class="pause-card"><div class="eyebrow" id="result-eyebrow">MATCH COMPLETE</div><h2 id="result-title">VICTORY</h2><p id="result-copy">The frontline is yours.</p><button id="again-button" class="play-button"><span>PLAY AGAIN</span><b>→</b></button></div></section>
+    <div id="rotate-message"><div class="rotate-icon">▱</div><b>ROTATE TO LANDSCAPE</b><span>The battle is best played wide.</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
