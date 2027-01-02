@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#080e19" />
+  <title>RIFT//FRONT — Hero Protocol</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell" aria-label="Rift Front hero shooter">
+    <canvas id="game-canvas"></canvas>
+    <div class="world-vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">R</span><div><b>RIFT<span>//</span>FRONT</b><small>HERO PROTOCOL · SECTOR 07</small></div></div>
+      <div class="match-status"><i class="live-dot"></i><span>LIVE OPERATION</span><strong id="phase-label">WAVE 01</strong></div>
+      <button class="icon-button" id="pause-button" aria-label="Pause game">Ⅱ</button>
+    </header>
+    <section class="mission-card">
+      <div class="eyebrow"><span class="eyebrow-line"></span>PRIMARY OBJECTIVE</div>
+      <div class="mission-title">SECURE THE <em>RIFT</em></div>
+      <div class="mission-sub"><span class="small-diamond"></span><span id="objective-text">Eliminate hostile units</span></div>
+      <div class="progress-track"><i id="wave-progress"></i></div>
+      <div class="mission-foot"><span>HOSTILES</span><b id="enemy-count">03</b><span class="foot-divider">/</span><span id="wave-total">03</span><span class="spacer"></span><span id="timer">00:00</span></div>
+    </section>
+    <div class="reticle" id="reticle"><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="hit-marker" id="hit-marker">✦</div>
+    <div class="damage-flash" id="damage-flash"></div>
+    <section class="right-stack">
+      <div class="sector-label"><span>SECTOR 07</span><b>NEO-SEOUL</b></div>
+      <div class="minimap-wrap"><div class="minimap"><div class="map-grid"></div><div class="map-cross"></div><i class="map-player"></i><i class="map-enemy e1"></i><i class="map-enemy e2"></i><i class="map-enemy e3"></i><span class="map-sweep"></span></div><span class="map-caption">TACTICAL FEED <i>●</i></span></div>
+    </section>
+    <section class="bottom-left">
+      <div class="hero-portrait"><span class="portrait-flare"></span><b>V</b><i>07</i></div>
+      <div class="health-panel"><div class="hero-name">VANGUARD <span>LV. 08</span></div><div class="health-numbers"><b id="health-number">100</b><small>/ 100</small><span class="shield-icon">◇</span><b id="shield-number">50</b></div><div class="health-track"><i id="health-fill"></i><span id="shield-fill"></span></div><div class="hero-role">ASSAULT CLASS <i>✦</i> RIFT-CHARGED</div></div>
+    </section>
+    <section class="bottom-center"><div class="ultimate-wrap"><svg viewBox="0 0 100 100" class="ultimate-ring"><circle cx="50" cy="50" r="44"/><circle class="ultimate-progress" id="ultimate-progress" cx="50" cy="50" r="44"/></svg><button id="ultimate-button" class="ultimate-button" aria-label="Use ultimate ability"><span>✧</span></button><div class="ult-label">NOVA BURST <b id="ult-charge">0%</b></div></div></section>
+    <section class="bottom-right"><div class="ammo-display"><small>ENERGY CELLS</small><div><b id="ammo-count">24</b><span>/ 24</span></div></div><div class="weapon-icon"><span>╱╲</span><small>ARC-7</small></div></section>
+    <div class="interaction-hint" id="interaction-hint"><span class="mouse-icon">◎</span><b>CLICK TO LOCK AIM</b><small>WASD MOVE · MOUSE AIM · CLICK FIRE · SPACE DASH · Q NOVA</small></div>
+    <div class="toast" id="toast"><span>✦</span><b>RIFT BREACH DETECTED</b><small>Hostiles incoming — hold the line</small></div>
+    <div class="pause-overlay" id="pause-overlay"><div class="pause-card"><div class="eyebrow">FIELD PAUSED</div><h2>Catch your breath.</h2><p>The rift is still open. Your squad is counting on you.</p><button id="resume-button">RESUME OPERATION <span>→</span></button><small>MOVE WASD / LEFT STICK &nbsp;·&nbsp; AIM MOUSE / DRAG<br>FIRE CLICK / FIRE BUTTON &nbsp;·&nbsp; DASH SPACE / ⚡ &nbsp;·&nbsp; ULT Q / ✧</small></div></div>
+    <div class="mobile-controls">
+      <div class="joystick" id="joystick"><div class="joy-ring"><i class="joy-knob" id="joy-knob"></i></div><small>MOVE</small></div>
+      <div class="mobile-action-row"><button class="touch-action dash-action" id="dash-button"><span>⚡</span><small>DASH</small></button><button class="touch-action ult-action" id="touch-ult"><span>✧</span><small>NOVA</small></button><button class="fire-button" id="fire-button"><span>✦</span><small>FIRE</small></button></div>
+      <div class="aim-zone" id="aim-zone" aria-label="Drag to aim"></div>
+    </div>
+    <div class="rotate-notice"><span>↻</span> ROTATE DEVICE FOR BEST EXPERIENCE</div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
